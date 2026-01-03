@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pediatric Nursing Flashcards - Chapter 10: Health Promotion of the Infant and Family</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff0f7 0%, #ffe6f2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 96vh;
+            background: #fff9fb;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(255, 182, 193, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 3px solid #ffb6c1;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff85a2, #ffb6c1);
+            color: white;
+            padding: 12px 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M50,20 Q70,30 80,50 Q70,70 50,80 Q30,70 20,50 Q30,30 50,20 Z" fill="white"/><circle cx="50" cy="50" r="15" fill="white"/><path d="M40,35 L60,35 L60,65 L40,65 Z" fill="white"/><polygon points="50,20 60,40 50,50 40,40" fill="white"/></svg>');
+            background-size: 80px 80px;
+        }
+        
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+            position: relative;
+            color: #fff0f7;
+            line-height: 1.2;
+        }
+        
+        .header .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            position: relative;
+            color: #ffe6f2;
+            margin-bottom: 8px;
+        }
+        
+        .progress {
+            background: #ff85a2;
+            height: 6px;
+            width: 100%;
+            flex-shrink: 0;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #ffccd5, #ff85a2);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .section-nav {
+            display: flex;
+            gap: 6px;
+            padding: 8px 10px;
+            background: linear-gradient(135deg, #ff4d79, #ff85a2);
+            border-bottom: 1px solid #ffccd5;
+            flex-shrink: 0;
+            overflow-x: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .section-btn {
+            padding: 5px 10px;
+            border: 2px solid #ffccd5;
+            background: rgba(255, 255, 255, 0.95);
+            color: #ff4d79;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .section-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 204, 213, 0.4);
+        }
+        
+        .section-btn.active {
+            background: linear-gradient(135deg, #ffccd5, #ff85a2);
+            color: white;
+            border-color: #ff4d79;
+            box-shadow: 0 6px 12px rgba(255, 204, 213, 0.5);
+        }
+        
+        .flashcard {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #fff9fb;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .question-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 6px solid #ffccd5;
+            box-shadow: 0 4px 8px rgba(255, 182, 193, 0.1);
+            flex-shrink: 0;
+        }
+        
+        .question-icon {
+            background: linear-gradient(135deg, #ff4d79, #ff85a2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(255, 77, 121, 0.4);
+        }
+        
+        .question {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #cc3366;
+            flex-grow: 1;
+            font-weight: 500;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        .multiple-select-indicator {
+            background: #ff3366;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 6px;
+            white-space: nowrap;
+            box-shadow: 0 3px 6px rgba(255, 51, 102, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 8px;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .option {
+            padding: 8px 10px;
+            border: 2px solid #ffdde1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.85rem;
+            line-height: 1.3;
+            flex-shrink: 0;
+            min-height: 45px;
+        }
+        
+        .option:hover {
+            background: #fff0f7;
+            border-color: #ffccd5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 204, 213, 0.2);
+        }
+        
+        .option-letter {
+            background: #ffdde1;
+            color: #ff4d79;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            border: 2px solid #ffccd5;
+        }
+        
+        /* CORRECT - ALWAYS GREEN */
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .option.correct .option-letter {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+        
+        /* INCORRECT - ALWAYS RED */
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+        
+        .option.selected {
+            background: #fff0f7;
+            border-color: #ffccd5;
+            color: #ff4d79;
+        }
+        
+        .option.selected .option-letter {
+            background: #ffccd5;
+            color: #ff4d79;
+            border-color: #ff85a2;
+        }
+        
+        .feedback {
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            border: 3px solid #28a745;
+            color: #155724;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 3px solid #dc3545;
+            color: #721c24;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #ffdde1;
+            border-top: 2px solid #ffccd5;
+            flex-shrink: 0;
+            gap: 8px;
+        }
+        
+        .counter {
+            font-weight: bold;
+            color: #ff4d79;
+            font-size: 0.9rem;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 2px solid #ffccd5;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ff4d79, #ff85a2);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(255, 77, 121, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff85a2, #ff4d79);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(255, 133, 162, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(255, 204, 0, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff3366, #cc0044);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(255, 51, 102, 0.4);
+        }
+        
+        .rationale {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 3px solid #ffcc00;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 8px;
+            display: none;
+            box-shadow: 0 4px 12px rgba(255, 204, 0, 0.2);
+            flex-shrink: 0;
+            overflow: hidden;
+            max-height: 120px;
+        }
+        
+        .rationale.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .rationale h4 {
+            color: #ff9900;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .rationale p {
+            color: #856404;
+            line-height: 1.4;
+            font-size: 0.8rem;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stats {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 4px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        
+        .stat {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .cancel-selection {
+            background: linear-gradient(135deg, #ff3366, #cc0044);
+            color: white;
+            margin: 0 auto 8px auto;
+            display: none;
+            box-shadow: 0 4px 10px rgba(255, 51, 102, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .cancel-selection:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(255, 51, 102, 0.4);
+        }
+        
+        .cancel-selection.show {
+            display: flex;
+        }
+        
+        .multiple-select-instructions {
+            text-align: center;
+            color: #ff3366;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            background: #fff3cd;
+            padding: 6px;
+            border-radius: 8px;
+            border: 2px solid #ffeaa7;
+            flex-shrink: 0;
+        }
+        
+        .matching-container {
+            background: linear-gradient(135deg, #fff9fb, #fff0f7);
+            border-radius: 8px;
+            padding: 10px;
+            border: 2px solid #ffdde1;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .matching-question {
+            font-size: 0.85rem;
+            color: #cc3366;
+            font-weight: 500;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #ffdde1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            max-height: 3em;
+            flex-shrink: 0;
+        }
+        
+        .matching-options {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 5px;
+            overflow: hidden;
+            padding: 2px;
+            min-height: 0;
+        }
+        
+        .matching-option {
+            padding: 8px;
+            border: 2px dashed #ffccd5;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #ff85a2;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            overflow: hidden;
+            line-height: 1.2;
+        }
+        
+        .matching-option:hover {
+            background: #fff0f7;
+            border-style: solid;
+            border-color: #ffccd5;
+        }
+        
+        .matching-option.correct {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-color: #28a745;
+            border-style: solid;
+            color: #155724;
+        }
+        
+        .matching-option.incorrect {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border-color: #dc3545;
+            border-style: solid;
+            color: #721c24;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+        }
+        
+        /* Remove all scrollbars */
+        .options,
+        .matching-options,
+        .rationale,
+        .container,
+        .flashcard,
+        body {
+            overflow: hidden !important;
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
+        
+        .options::-webkit-scrollbar,
+        .matching-options::-webkit-scrollbar,
+        .rationale::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                height: 98vh;
+            }
+            
+            .section-btn {
+                min-width: 100px;
+                font-size: 0.7rem;
+                padding: 4px 8px;
+            }
+            
+            .matching-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                padding: 10px 12px;
+            }
+            
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            
+            .navigation {
+                padding: 8px 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+            }
+            
+            .counter {
+                order: -1;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 4px;
+                font-size: 0.8rem;
+            }
+            
+            .btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+            
+            .question {
+                font-size: 0.85rem;
+            }
+            
+            .option {
+                font-size: 0.8rem;
+                padding: 6px 8px;
+                min-height: 40px;
+            }
+            
+            .question-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+            
+            .option-letter {
+                width: 22px;
+                height: 22px;
+                font-size: 0.75rem;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .container {
+                height: 99vh;
+            }
+            
+            .header {
+                padding: 8px 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.1rem;
+            }
+            
+            .header .subtitle {
+                font-size: 0.8rem;
+            }
+            
+            .question-container {
+                padding: 10px;
+                margin-bottom: 6px;
+            }
+            
+            .question {
+                font-size: 0.8rem;
+                line-height: 1.3;
+            }
+            
+            .option {
+                padding: 6px 8px;
+                min-height: 35px;
+                font-size: 0.75rem;
+            }
+            
+            .navigation {
+                padding: 6px 8px;
+            }
+            
+            .rationale {
+                max-height: 80px;
+                padding: 8px;
+            }
+            
+            .feedback {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+            }
+            
+            .option-letter {
+                width: 20px;
+                height: 20px;
+                font-size: 0.7rem;
+            }
+            
+            .stats {
+                display: none;
+            }
+        }
+        
+        @media (max-height: 600px) {
+            .question-container {
+                padding: 8px;
+            }
+            
+            .question-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+            
+            .option {
+                min-height: 30px;
+                padding: 4px 6px;
+                font-size: 0.7rem;
+            }
+            
+            .option-letter {
+                width: 18px;
+                height: 18px;
+                font-size: 0.65rem;
+            }
+            
+            .btn {
+                padding: 5px 8px;
+                font-size: 0.7rem;
+            }
+            
+            .rationale {
+                max-height: 60px;
+                padding: 6px;
+            }
+            
+            .rationale p {
+                font-size: 0.7rem;
+                line-height: 1.3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👶 Chapter 10: Health Promotion of the Infant and Family</h1>
+            <div class="subtitle">Infant Development & Family Health Theme - Nurturing Pink & Soft Colors</div>
+            <div class="stats">
+                <div class="stat">📚 47 Questions</div>
+                <div class="stat">🎯 Immediate Feedback</div>
+                <div class="stat">👶 Infant Development Focus</div>
+                <div class="stat">🏠 Family Health Promotion</div>
+            </div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="section-nav">
+            <button class="section-btn active" onclick="setSection('multiple-choice')">Multiple Choice (36)</button>
+            <button class="section-btn" onclick="setSection('multiple-response')">Multiple Response (8)</button>
+            <button class="section-btn" onclick="setSection('matching')">Matching (5)</button>
+            <button class="section-btn" onclick="setSection('all')">All Mixed (49)</button>
+        </div>
+        
+        <div class="flashcard">
+            <div class="question-container">
+                <div class="question-icon" id="questionNumber">1</div>
+                <div class="question" id="question"></div>
+                <div class="multiple-select-indicator" id="multipleSelectIndicator" style="display: none;">Multiple Answers</div>
+            </div>
+            
+            <div class="multiple-select-instructions" id="multipleSelectInstructions" style="display: none;">
+                💡 Select ALL correct answers
+            </div>
+            
+            <div class="options" id="options"></div>
+            
+            <div class="matching-container" id="matchingContainer" style="display: none;">
+                <div class="matching-question" id="matchingQuestion"></div>
+                <div class="matching-options" id="matchingOptions"></div>
+            </div>
+            
+            <button class="btn cancel-selection" id="cancelBtn" onclick="cancelSelection()">
+                🔄 Reset
+            </button>
+            
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>💡 Rationale:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+                ⬅️ Prev
+            </button>
+            <div class="counter" id="counter">1/36</div>
+            <button class="btn btn-warning" id="submitBtn" onclick="submitAnswer()" style="display: none;">
+                ✅ Submit
+            </button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                Next ➡️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Chapter 10 Data - Health Promotion of the Infant and Family
+        const sections = {
+            'multiple-choice': [
+                {
+                    question: "At which age does an infant start to recognize familiar faces and objects, such as his or her own hand?",
+                    options: ["1 month", "2 months", "3 months", "4 months"],
+                    correct: 2,
+                    rationale: "The child can recognize familiar objects at approximately age 3 months. For the first 2 months of life, infants watch and observe their surroundings. The 4-month-old infant is beginning to develop hand-eye coordination."
+                },
+                {
+                    question: "During the 2-month well-child checkup, the nurse expects the infant to respond to sound in which manner?",
+                    options: [
+                        "Respond to name.",
+                        "React to loud noise with Moro reflex.",
+                        "Turn his or her head to side when sound is at ear level.",
+                        "Locate sound by turning his or her head in a curving arc."
+                    ],
+                    correct: 2,
+                    rationale: "At 2 months of age, an infant should turn his or her head to the side when a noise is made at ear level. At birth, infants respond to sound with a startle or Moro reflex. An infant responds to his or her name and locates sounds by turning his or her head in a curving arc at age 6 to 9 months."
+                },
+                {
+                    question: "Which characteristic best describes the fine motor skills of an infant at age 5 months?",
+                    options: [
+                        "Neat pincer grasp",
+                        "Strong grasp reflex",
+                        "Builds a tower of two cubes",
+                        "Able to grasp object voluntarily"
+                    ],
+                    correct: 3,
+                    rationale: "At age 5 months, the infant should be able to voluntarily grasp an object. The grasp reflex is present in the first 2 to 3 months of life. Gradually, the reflex becomes voluntary. The neat pincer grasp is not achieved until age 11 months. At age 12 months, an infant will attempt to build a tower of two cubes but will most likely be unsuccessful."
+                },
+                {
+                    question: "The nurse is checking reflexes on a 7-month-old infant. When the infant is suspended in a horizontal prone position, the head is raised and the legs and spine are extended. Which reflex is this?",
+                    options: ["Landau", "Parachute", "Body righting", "Labyrinth righting"],
+                    correct: 0,
+                    rationale: "When the infant is suspended in a horizontal prone position, the head is raised and the legs and spine are extended; this describes the Landau reflex. It appears at 6 to 8 months and persists until 12 to 24 months. The parachute reflex occurs when the infant is suspended in a horizontal prone position and suddenly thrust downward; the infant extends the hands and fingers forward as if to protect against falling. This appears at age 7 to 9 months and lasts indefinitely."
+                },
+                {
+                    question: "In terms of gross motor development, what should the nurse expect an infant age 5 months to do?",
+                    options: [
+                        "Sit erect without support.",
+                        "Roll from the back to the abdomen.",
+                        "Turn from the abdomen to the back.",
+                        "Move from a prone to a sitting position."
+                    ],
+                    correct: 2,
+                    rationale: "Rolling from the abdomen to the back is developmentally appropriate for a 5-month-old infant. The ability to roll from the back to the abdomen is developmentally appropriate for an infant at age 6 months. Sitting erect without support is a developmental milestone usually achieved by 8 months. A 10-month-old infant can usually move from a prone to a sitting position."
+                },
+                {
+                    question: "At which age can most infants sit steadily unsupported?",
+                    options: ["4 months", "6 months", "8 months", "12 months"],
+                    correct: 2,
+                    rationale: "Sitting erect without support is a developmental milestone usually achieved by 8 months. At age 4 months, an infant can sit with support. At age 6 months, the infant will maintain a sitting position if propped. By 10 months, the infant can maneuver from a prone to a sitting position."
+                },
+                {
+                    question: "By which age should the nurse expect that an infant will be able to pull to a standing position?",
+                    options: ["5 to 6 months", "7 to 8 months", "11 to 12 months", "14 to 15 months"],
+                    correct: 2,
+                    rationale: "Most infants can pull themselves to a standing position at age 9 months. Infants who are not able to pull themselves to standing by age 11 to 12 months should be further evaluated for developmental dysplasia of the hip. At 6 months, infants have just obtained coordination of arms and legs. By age 8 months, infants can bear full weight on their legs."
+                },
+                {
+                    question: "According to Piaget, a 6-month-old infant should be in which developmental stage?",
+                    options: [
+                        "Use of reflexes",
+                        "Primary circular reactions",
+                        "Secondary circular reactions",
+                        "Coordination of secondary schemata"
+                    ],
+                    correct: 2,
+                    rationale: "Infants are usually in the secondary circular reaction stage from ages 4 to 8 months. This stage is characterized by a continuation of the primary circular reaction for the response that results. The use of reflexes stage is primarily during the first month of life. The primary circular reaction stage marks the replacement of reflexes with voluntary acts. The infant is in this stage from ages 1 to 4 months."
+                },
+                {
+                    question: "At which age do most infants begin to fear strangers?",
+                    options: ["2 months", "4 months", "6 months", "12 months"],
+                    correct: 2,
+                    rationale: "Between ages 6 and 8 months, fear of strangers and stranger anxiety become prominent and are related to infants ability to discriminate between familiar and unfamiliar people. At 2 months, infants are just beginning to respond differentially to their mothers. The infant at age 4 months is beginning the process of separation individuation. Twelve months is too late; the infant requires referral for evaluation if he or she does not fear strangers by this age."
+                },
+                {
+                    question: "At which age should the nurse expect most infants to begin to say mama and dada with meaning?",
+                    options: ["4 months", "6 months", "10 months", "14 months"],
+                    correct: 2,
+                    rationale: "Beginning at about age 10 months, an infant is able to ascribe meaning to the words mama and dada. Four to 6 months is too young for this behavior to develop. At 14 months, the child should be able to attach meaning to these words. By age 1 year, the child can say three to five words with meaning and understand as many as 100 words."
+                },
+                {
+                    question: "At which age should the nurse expect an infant to begin smiling in response to pleasurable stimuli?",
+                    options: ["1 month", "2 months", "3 months", "4 months"],
+                    correct: 1,
+                    rationale: "At age 2 months, the infant has a social, responsive smile. A reflex smile is usually present at age 1 month. A 3-month-old infant can recognize familiar faces. At age 4 months, infants can enjoy social interactions."
+                },
+                {
+                    question: "The nurse is discussing development and play activities with the parent of a 2-month-old boy. Which statement by the parent would indicate a correct understanding of the teaching?",
+                    options: [
+                        "I can give my baby a ball of yarn to pull apart or different textured fabrics to feel.",
+                        "I can use a music box and soft mobiles as appropriate play activities for my baby.",
+                        "I should introduce a cup and spoon or push-pull toys for my baby at this age.",
+                        "I do not have to worry about appropriate play activities at this age."
+                    ],
+                    correct: 1,
+                    rationale: "Music boxes and soft mobiles are appropriate play activities for a 2-month-old infant. A ball of yarn to pull apart or different textured fabrics are appropriate for an infant at 6 to 9 months. A cup and spoon or push-pull toys are appropriate for an older infant. Infants of all ages should be exposed to appropriate types of stimulation."
+                },
+                {
+                    question: "What is an appropriate play activity for a 7-month-old infant to encourage visual stimulation?",
+                    options: [
+                        "Playing peek-a-boo",
+                        "Playing pat-a-cake",
+                        "Imitating animal sounds",
+                        "Showing how to clap hands"
+                    ],
+                    correct: 0,
+                    rationale: "Because object permanence is a new achievement, peek-a-boo is an excellent activity to practice this new skill for visual stimulation. Playing pat-a-cake and showing how to clap hands help with kinetic stimulation. Imitating animal sounds helps with auditory stimulation."
+                },
+                {
+                    question: "What information should be given to the parents of a 12-month-old child regarding appropriate play activities for this age?",
+                    options: [
+                        "Give large push-pull toys for kinetic stimulation.",
+                        "Place a cradle gym across the crib to help develop fine motor skills.",
+                        "Provide the child with finger paints to enhance fine motor skills.",
+                        "Provide a stick horse to develop gross motor coordination."
+                    ],
+                    correct: 0,
+                    rationale: "A 12-month-old child is able to pull to a stand and walk holding on or independently. Appropriate toys for this age child include large push-pull toys for kinetic stimulation. A cradle gym should not be placed across the crib. Finger paints are appropriate for older children. A 12-month-old child does not have the stability to use a stick horse."
+                },
+                {
+                    question: "The parents of a 2-month-old boy are concerned about spoiling their son by picking him up when he cries. What is the nurse's best response?",
+                    options: [
+                        "Allow him to cry for no longer than 15 minutes and then pick him up.",
+                        "Babies need comforting and cuddling. Meeting these needs will not spoil him.",
+                        "Babies this young cry when they are hungry. Try feeding him when he cries.",
+                        "If he isn't soiled or wet, leave him, and he'll cry himself to sleep."
+                    ],
+                    correct: 1,
+                    rationale: "Parents need to learn that a spoiled child is a response to inconsistent discipline and limit setting. It is important to meet the infant's developmental needs, including comforting and cuddling. The data suggest that responding to a child's crying can actually decrease the overall crying time."
+                },
+                {
+                    question: "The nurse is interviewing the father of a 10-month-old girl. The child is playing on the floor when she notices an electrical outlet and reaches up to touch it. Her father says no firmly and moves her away from the outlet. The nurse should use this opportunity to teach the father what?",
+                    options: [
+                        "That the child should be given a time-out",
+                        "That the child is old enough to understand the word no",
+                        "That the child will learn safety issues better if she is spanked",
+                        "That the child should already know that electrical outlets are dangerous"
+                    ],
+                    correct: 1,
+                    rationale: "By age 10 months, children are able to associate meaning with words. The father is using both verbal and physical cues to alert the child to dangerous situations. A time-out is not appropriate. The child is just learning about the environment. Physical discipline should be avoided. The 10-month-old child is too young to understand the purpose of an electrical outlet."
+                },
+                {
+                    question: "At a well-child visit, parents ask the nurse how to know if a daycare facility is a good choice for their infant. Which observation should the nurse stress as especially important to consider when making the selection?",
+                    options: [
+                        "Developmentally appropriate toys",
+                        "Nutritious snacks served to the children",
+                        "Handwashing by providers after diaper changes",
+                        "Certified caregivers for each of the age groups at the facility"
+                    ],
+                    correct: 2,
+                    rationale: "Health practices should be most important. With the need for diaper changes and assistance with feeding, young children are at increased risk when handwashing and other hygienic measures are not consistently used. Developmentally appropriate toys are important, but hygiene and the prevention of disease transmission take precedence."
+                },
+                {
+                    question: "A breastfed infant is being seen in the clinic for a 6-month checkup. The mother tells the nurse that the infant recently began to suck her thumb. Which is the best nursing intervention?",
+                    options: [
+                        "Reassure the mother that this is normal at this age.",
+                        "Recommend the mother substitute a pacifier for her thumb.",
+                        "Assess the infant for other signs of sensory deprivation.",
+                        "Suggest the mother breastfeed the infant more often to satisfy her sucking needs."
+                    ],
+                    correct: 0,
+                    rationale: "Sucking is an infant's chief pleasure, and the infant may not be satisfied by bottle-feeding or breastfeeding alone. During infancy and early childhood, there is no need to restrict nonnutritive sucking. The nurse should explore with the mother her feelings about a pacifier versus the thumb. No data support that the child has sensory deprivation."
+                },
+                {
+                    question: "An infant, age 6 months, has six teeth. The nurse should recognize that this is what?",
+                    options: [
+                        "Normal tooth eruption",
+                        "Delayed tooth eruption",
+                        "Unusual and dangerous",
+                        "Earlier than expected tooth eruption"
+                    ],
+                    correct: 3,
+                    rationale: "Six months is earlier than expected to have six teeth. At age 6 months, most infants have two teeth. Although unusual, having six teeth at 6 months is not dangerous."
+                },
+                {
+                    question: "Which intervention is the most appropriate recommendation for relief of teething pain?",
+                    options: [
+                        "Rub gums with aspirin to relieve inflammation.",
+                        "Apply hydrogen peroxide to gums to relieve irritation.",
+                        "Give the infant a frozen teething ring to relieve inflammation.",
+                        "Have the infant chew on a warm teething ring to encourage tooth eruption."
+                    ],
+                    correct: 2,
+                    rationale: "Teething pain is a result of inflammation, and cold is soothing. A frozen teething ring or ice cube wrapped in a washcloth helps relieve the inflammation. Aspirin is contraindicated secondary to the risks of aspiration. Hydrogen peroxide does not have an anti-inflammatory effect. Warmth increases inflammation."
+                },
+                {
+                    question: "The mother of a 3-month-old breastfed infant asks about giving her baby water because it is summer and very warm. What should the nurse tell her?",
+                    options: [
+                        "Fluids in addition to breast milk are not needed.",
+                        "Water should be given if the infant seems to nurse longer than usual.",
+                        "Clear juices are better than water to promote adequate fluid intake.",
+                        "Water once or twice a day will make up for losses resulting from environmental temperature."
+                    ],
+                    correct: 0,
+                    rationale: "Infants who are breastfed or bottle fed do not need additional water during the first 4 months of life. Excessive intake of water can create problems such as water intoxication, hyponatremia, or failure to thrive. Juices provide empty calories for infants."
+                },
+                {
+                    question: "At what age is it safe to give infants whole milk instead of commercial infant formula?",
+                    options: ["6 months", "9 months", "12 months", "18 months"],
+                    correct: 2,
+                    rationale: "The American Academy of Pediatrics does not recommend the use of cow's milk for children younger than 12 months. At 6 and 9 months, the infant should be receiving breast milk or iron-fortified commercial infant formula. At age 18 months, milk and formula are supplemented with solid foods, water, and some fruit juices."
+                },
+                {
+                    question: "The mother of a 6-month-old infant has returned to work and is expressing breast milk to be frozen. She asks for directions on how to safely thaw the breast milk in the microwave. What should the nurse recommend?",
+                    options: [
+                        "Heat only 10 oz or more.",
+                        "Do not thaw or heat breast milk in a microwave oven.",
+                        "Always leave the bottle top uncovered to allow heat to escape.",
+                        "Shake the bottle vigorously for at least 30 seconds after heating."
+                    ],
+                    correct: 1,
+                    rationale: "Using a microwave oven to thaw or heat breast milk decreases the anti-infective properties of the breast milk, lowers the vitamin C content, and changes the fat content. Breast milk should be thawed overnight in a refrigerator or in a warm water bath. A microwave should not be used. If steam is created, the milk is too hot. The bottle should be inverted several times after defrosting or warming."
+                },
+                {
+                    question: "The parents of a 4-month-old infant tell the nurse that they are getting a microwave oven and will be able to heat the baby's formula faster. What should the nurse recommend?",
+                    options: [
+                        "Heat only 8 oz or more.",
+                        "Do not heat a plastic bottle in a microwave oven.",
+                        "Leave the bottle top uncovered to allow heat to escape.",
+                        "Shake the bottle vigorously for at least 30 seconds after heating."
+                    ],
+                    correct: 2,
+                    rationale: "If a microwave is being used, the bottle should be left uncovered. This will allow heat to escape. No more than 4 oz should be heated at any one time. Bottles can be heated safely in microwave ovens if safety guidelines are followed. The bottle should be inverted 10 times; vigorous shaking is not necessary."
+                },
+                {
+                    question: "What is the best age to introduce solid food into an infant's diet?",
+                    options: [
+                        "2 to 3 months",
+                        "4 to 6 months",
+                        "When birth weight has tripled",
+                        "When tooth eruption has started"
+                    ],
+                    correct: 1,
+                    rationale: "Physiologically and developmentally, 4- to 6-month-old infants are in a transition period. The extrusion reflex has disappeared, and swallowing is a more coordinated process. In addition, the gastrointestinal tract has matured sufficiently to handle more complex nutrients and is less sensitive to potentially allergenic food. Infants of this age will try to help during feeding."
+                },
+                {
+                    question: "The parent of 2-week-old infant asks the nurse if fluoride supplements are necessary because the infant is exclusively breastfed. What is the nurse's best response?",
+                    options: [
+                        "The infant needs to begin taking them now.",
+                        "Supplements are not needed if you drink fluoridated water.",
+                        "The infant may need to begin taking them at age 6 months.",
+                        "The infant can have infant cereal mixed with fluoridated water instead of supplements."
+                    ],
+                    correct: 2,
+                    rationale: "Fluoride supplementation is recommended by the American Academy of Pediatrics beginning at age 6 months if the child is not drinking adequate amounts of fluoridated water. Supplementation is not recommended before age 6 months regardless of whether the mother drinks fluoridated water. Infant cereal is not recommended at 2 weeks of age."
+                },
+                {
+                    question: "An infant, age 5 months, is brought to the clinic by his parents for a well-baby checkup. What is the best advice that the nurse should include at this time about injury prevention?",
+                    options: [
+                        "Keep buttons, beads, and other small objects out of his reach.",
+                        "Do not permit him to chew paint from window ledges because he might absorb too much lead.",
+                        "When he learns to roll over, you must supervise him whenever he is on a surface from which he might fall.",
+                        "Lock the crib sides securely because he may stand and lean against them and fall out of bed."
+                    ],
+                    correct: 0,
+                    rationale: "Aspiration of foreign objects is a great risk at this age. Parents are instructed to keep small objects out of the infant's reach. At this age, the child is not mobile enough to reach window sills. If window sills have cracked or chipped paint, it needs to be removed before he is a toddler. This child should already be rolling over. This information is reinforced but should have been taught earlier. Pulling to a stand occurs between 8 and 12 months of age."
+                },
+                {
+                    question: "The parents of a 12-month-old child ask the nurse if the child can eat hot dogs as do their other children. The nurse's reply should be based on what?",
+                    options: [
+                        "The child is too young to digest hot dogs.",
+                        "The child is too young to eat hot dogs safely.",
+                        "Hot dogs must be sliced into sections to prevent aspiration.",
+                        "Hot dogs must be cut into small, irregular pieces to prevent aspiration."
+                    ],
+                    correct: 3,
+                    rationale: "To eat a hot dog safely, the child should be sitting down, and the hot dog should be cut into small, irregular pieces rather than served whole or in slices. The child's digestive system is mature enough to digest hot dogs. Hot dogs are of a consistency, diameter, and shape that may cause complete obstruction of the child's airway if not cut into irregular, small pieces."
+                },
+                {
+                    question: "In teaching parents about appropriate pacifier selection, the nurse should recommend which characteristic?",
+                    options: [
+                        "Easily grasped handle",
+                        "Detachable shield for cleaning",
+                        "Soft, pliable material",
+                        "Ribbon or string to secure to clothing"
+                    ],
+                    correct: 0,
+                    rationale: "A good pacifier should be easily grasped by the infant. One-piece construction is necessary to avoid having the nipple and guard separate, posing a risk for aspiration. The material should be sturdy and flexible. If the pacifier is too pliable, it may be aspirated. No ribbon or string should be attached. This poses additional risks."
+                },
+                {
+                    question: "The parent of an 8.2-kg (18-lb) 9-month-old infant is borrowing a federally approved car seat from the clinic. The nurse should explain that the safest way to put in the car seat is what?",
+                    options: [
+                        "Front facing in back seat",
+                        "Rear facing in back seat",
+                        "Front facing in front seat with air bag on passenger side",
+                        "Rear facing in front seat if an air bag is on the passenger side"
+                    ],
+                    correct: 1,
+                    rationale: "A rear-facing car seat provides the best protection for an infant's disproportionately heavy head and weak neck. The middle of the back seat is the safest position for the child. Severe injuries and deaths in children have occurred from air bags deploying on impact in the front passenger seat."
+                },
+                {
+                    question: "At an 8-month-old well-baby visit, the parent tells the nurse that her infant falls asleep at night during the last bottle feeding but wakes up when moved to the infant's crib. What is the most appropriate response for the nurse to make?",
+                    options: [
+                        "You should put your baby to sleep 1 hour earlier without the nighttime feeding but with a pacifier for soothing.",
+                        "You could place rice cereal in the last bottle feeding of the day to ensure a longer sleep pattern.",
+                        "You should have your partner give the last bottle of the day and observe whether your infant stays awake for your partner.",
+                        "You could increase daytime feeding intervals to every 4 hours and put your baby in the crib while the baby is still awake."
+                    ],
+                    correct: 3,
+                    rationale: "Increasing the daytime intervals to 4 hours and placing the baby in the crib while still awake are interventions for nighttime sleeping problems. Putting the baby to bed 1 hour earlier with a pacifier will not stop the need for the bedtime bottle; there is no research that rice cereal in the bottle helps to satisfy the baby longer at night, and switching partners does not guarantee that the baby will go to sleep better."
+                },
+                {
+                    question: "The nurse is performing an assessment on a 12-month-old infant. Which fine or gross motor developmental skill demonstrates the proximodistal acquisition of skills?",
+                    options: [
+                        "Standing",
+                        "Sitting without assistance",
+                        "Fully developed pincer grasp",
+                        "Taking a few steps holding onto something"
+                    ],
+                    correct: 2,
+                    rationale: "Acquisition of fine and gross motor skills occurs in an orderly center-to-periphery (proximodistal) or head-to-toe (cephalocaudal) sequence. A fully developed pincer grasp is an example of the proximodistal development because infants use a palmar grasp before developing the finer pincer grasp. Standing, sitting without assistance, and taking a few steps are examples of a cephalocaudal development sequence."
+                },
+                {
+                    question: "An infant weighed 8 lb at birth and was 18 inches in length. What weight and length should the infant be at 5 months of age?",
+                    options: [
+                        "12 lb, 20 inches",
+                        "14 lb, 21.5 inches",
+                        "16 lb, 23 inches",
+                        "18 lb, 24.5 inches"
+                    ],
+                    correct: 2,
+                    rationale: "Infants gain 680 g (1.5 lb) per month until age 5 months, when the birth weight has at least doubled. Height increases by 2.5 cm (1 inch) per month during the first 6 months. Therefore, at 5 months the infant should weigh 16 lb and be 23 inches in length."
+                },
+                {
+                    question: "The clinic nurse is teaching parents about physiologic anemia that occurs in infants. What statement should the nurse include about the cause of physiologic anemia?",
+                    options: [
+                        "Maternally derived iron stores are depleted in the first 2 months.",
+                        "Fetal hemoglobin results in a shortened survival of red blood cells.",
+                        "The production of adult hemoglobin decreases in the first year of life.",
+                        "Low levels of fetal hemoglobin depress the production of erythropoietin."
+                    ],
+                    correct: 1,
+                    rationale: "Fetal hemoglobin results in a shortened survival of red blood cells (RBCs) and thus a decreased number of RBCs. Maternally derived iron stores are present for the first 5 to 6 months. High levels of fetal hemoglobin depress the production of erythropoietin, a hormone released by the kidney that stimulates RBC production."
+                },
+                {
+                    question: "The nurse is teaching parents about expected language development for their 6-month-old infant. The nurse recognizes the parents understand the teaching if they make which statement?",
+                    options: [
+                        "Our baby should comprehend the word no.",
+                        "Our baby knows the meaning of saying mama.",
+                        "Our baby should be able to say three to five words.",
+                        "Our baby should begin to combine syllables, such as dada."
+                    ],
+                    correct: 3,
+                    rationale: "By 6 months, infants imitate sounds; add the consonants t, d, and w; and combine syllables (e.g., dada), but they do not ascribe meaning to the word until 10 to 11 months of age. By 9 to 10 months, they comprehend the meaning of the word no and obey simple commands accompanied by gestures. By age 1 year, they can say three to five words with meaning and may understand as many as 100 words."
+                },
+                {
+                    question: "The nurse is performing an assessment on a 10-week-old infant. The nurse understands that the developmental characteristic of hearing at this age is which?",
+                    options: [
+                        "The infant responds to his own name.",
+                        "The infant localizes sounds by turning his head directly to the sound.",
+                        "The infant turns his head to the side when sound is made at the level of the ear.",
+                        "The infant locates sound by turning his head to the side and then looking up or down."
+                    ],
+                    correct: 2,
+                    rationale: "At 8 to 12 weeks of age, the infant turns the head to the side when sound is made at the level of the ear. At 16 to 24 weeks, the infant locates sound by turning the head to the side and then looking up or down. At 24 to 32 weeks, infants respond to their own name. At 32 to 40 weeks, the infant localizes sounds by turning the head directly toward the sound."
+                }
+            ],
+            
+            'multiple-response': [
+                {
+                    question: "The nurse is teaching a group of parents at a community education program about introducing solid foods to their infants. Which recommendations should the nurse include? (Select all that apply.)",
+                    options: [
+                        "Spoon feeding should be introduced after an entire milk feeding.",
+                        "It is best to introduce a wide variety of foods during the first year.",
+                        "As solid food consumption increases, the quantity of milk should decrease.",
+                        "Introduction of low-calorie milk and food should be done by the end of the first year.",
+                        "Introduction of citrus fruits, meats, and eggs should be delayed until after 6 months of age.",
+                        "Each new food item should be introduced at 5- to 7-day intervals."
+                    ],
+                    correct: [1, 2, 4, 5],
+                    rationale: "Teaching related to feeding an infant solid foods should include introducing a wide variety of foods because an infant has not developed a strong food preference as seen with a toddler. As solid food consumption increases, the amount of milk consumed should decrease to less than 1 L/day to prevent overfeeding. Introduction to citrus fruits, meats, and eggs should be delayed until after 6 months of age because of the potential to cause food allergies. New foods should be introduced at 5- to 7-day intervals to evaluate for food allergies."
+                },
+                {
+                    question: "The nurse is providing anticipatory guidance to parents of a 4-month-old infant on preventing an aspiration injury. What should the nurse include in the teaching? (Select all that apply.)",
+                    options: [
+                        "Keep baby powder out of reach.",
+                        "Inspect toys for removable parts.",
+                        "Allow the infant to take a bottle to bed.",
+                        "Teething biscuits can be used for teething discomfort.",
+                        "The infant should not be fed hard candy, nuts, or foods with pits."
+                    ],
+                    correct: [0, 1, 4],
+                    rationale: "Anticipatory guidance to prevent aspiration for a 4-month-old infant takes into account that the infant will begin to be more active and place objects in the mouth. Toys should be checked for removable parts; baby powder should be kept out of reach; and hard candy, nuts, and foods with pits should be avoided. The infant should not go to bed with a bottle. Teething biscuits should be used with caution because large chunks may be broken off and aspirated."
+                },
+                {
+                    question: "The nurse is providing anticipatory guidance to parents of an 8-month-old infant on preventing a drowning injury. Which should the nurse include in the teaching? (Select all that apply.)",
+                    options: [
+                        "Fence swimming pools.",
+                        "Keep bathroom doors open.",
+                        "Eliminate unnecessary pools of water.",
+                        "Keep one hand on the child while in the tub.",
+                        "Supervise the child when near any source of water."
+                    ],
+                    correct: [0, 2, 3, 4],
+                    rationale: "Anticipatory guidance to prevent drowning for an 8-month-old infant takes into account that the child will begin to crawl, cruise around furniture, walk, and climb. Fences should be placed around swimming pools, unnecessary pools of water should be eliminated, one hand should be kept on the child when bathing, and the child should be supervised when near any source of water. The bathroom doors should be kept closed."
+                },
+                {
+                    question: "The nurse is providing anticipatory guidance to the parents of a 1-month-old infant on preventing a suffocation injury. Which should the nurse include in the teaching? (Select all that apply.)",
+                    options: [
+                        "Do not place pillows in the infant's crib.",
+                        "Crib slats should be 4 inches or less apart.",
+                        "Keep all plastic bags stored out of the infant's reach.",
+                        "Plastic over the mattress is acceptable if it is covered with a sheet.",
+                        "A pacifier should not be tied on a string around the infant's neck."
+                    ],
+                    correct: [0, 2, 4],
+                    rationale: "Anticipatory guidance for a 1-month-old infant to prevent a suffocation injury takes into account that the infant will have increased eye-hand coordination and a voluntary grasp reflex as well as a crawling reflex that may propel the infant forward or backward. Pillows should not be placed in the infant's crib, plastic bags should be kept out of reach, and a pacifier should not be tied on a string around the neck. Crib slats should be 2.4 inches apart (4 inches is too wide), and the mattress should not be covered with plastic even if a sheet is used to cover it."
+                },
+                {
+                    question: "The nurse is providing anticipatory guidance to parents of a 6-month-old on preventing an accidental poisoning injury. Which should the nurse include in the teaching? (Select all that apply.)",
+                    options: [
+                        "Place plants on the floor.",
+                        "Place medications in a cupboard.",
+                        "Discard used containers of poisonous substances.",
+                        "Keep cosmetic and personal products out of the child's reach.",
+                        "Make sure that paint for furniture or toys does not contain lead."
+                    ],
+                    correct: [2, 3, 4],
+                    rationale: "Anticipatory guidance for a 6-month-old infant to prevent a poisoning injury takes into account that the infant will become more active and eventually crawl, cruise, and walk. Used containers of poisonous substances should be discarded, cosmetic and personal products should be kept out of the child's reach, and paint for furniture or toys should be lead free. Plants should be hung out of reach or placed on a high shelf. Medications should be locked, not just placed in a cupboard."
+                },
+                {
+                    question: "The clinic nurse is assessing a 6-month-old infant during a well-child appointment. The nurse should use which approaches to alleviate the infant's stranger anxiety? (Select all that apply.)",
+                    options: [
+                        "Talk in a loud voice.",
+                        "Meet the infant at eye level.",
+                        "Avoid sudden intrusive gestures.",
+                        "Maintain a safe distance initially.",
+                        "Pick up the infant and hold him or her closely."
+                    ],
+                    correct: [1, 2, 3],
+                    rationale: "The best approaches for the nurse to alleviate the infant's stranger anxiety are to talk softly; meet the infant at eye level (to appear smaller); maintain a safe distance from the infant; and avoid sudden, intrusive gestures, such as holding out the arms and smiling broadly. Talking in a loud voice and picking the infant up would increase the infant's anxiety."
+                },
+                {
+                    question: "The nurse is evaluating a 7-month-old infant's cognitive development. Which behaviors should the nurse anticipate evaluating? (Select all that apply.)",
+                    options: [
+                        "Imitates sounds",
+                        "Shows interest in a mirror image",
+                        "Comprehends simple commands",
+                        "Actively searches for a hidden object",
+                        "Attracts attention by methods other than crying"
+                    ],
+                    correct: [0, 1, 4],
+                    rationale: "A 7-month-old infant is in the secondary circular reactions (4-8 months) stage of cognitive development. Behaviors in this stage include imitating sounds, showing interest in a mirror image, and attracting attention by methods other than crying. Comprehending simple commands and actively searching for a hidden object are behaviors seen in the coordination of secondary schemas (9-12 months)."
+                },
+                {
+                    question: "The nurse is planning play activities for a 2-month-old hospitalized infant to stimulate the auditory sense. Which activities should the nurse implement? (Select all that apply.)",
+                    options: [
+                        "Talk to the infant.",
+                        "Play a music box.",
+                        "Place a squeaky doll in the crib.",
+                        "Give the infant a small-handled clear rattle."
+                    ],
+                    correct: [0, 1, 3],
+                    rationale: "Auditory stimulation appropriate for a 2-month-old infant includes talking to the infant, playing a music box, and giving the infant a small-handled clear rattle. Placing a squeaky doll in the crib is appropriate for an infant 6 months of age or older."
+                }
+            ],
+            
+            'matching': [
+                {
+                    question: "When the body of an erect infant is tilted, the head is returned to an upright, erect position.",
+                    options: ["Labyrinth righting", "Body righting", "Otolith righting", "Landau", "Parachute"],
+                    correct: 2,
+                    rationale: "The otolith righting reflex is activated by gravity. When an infant's body is tilted while in an upright position, sensory input from the otolith organs in the inner ear triggers the neck muscles to adjust, bringing the head back to a vertical, upright position to maintain visual and spatial orientation."
+                },
+                {
+                    question: "An infant in the prone or supine position is able to raise his or her head.",
+                    options: ["Labyrinth righting", "Body righting", "Otolith righting", "Landau", "Parachute"],
+                    correct: 0,
+                    rationale: "The labyrinth righting reflex is initiated by the vestibular system. It allows an infant, when placed in a prone (face down) or supine (face up) position, to lift the head against gravity to orient the mouth and nose for clear breathing and to align the head with the body's midline."
+                },
+                {
+                    question: "Turning the hips and shoulders to one side causes all the other body parts to follow.",
+                    options: ["Labyrinth righting", "Body righting", "Otolith righting", "Landau", "Parachute"],
+                    correct: 1,
+                    rationale: "The body righting reflex (acting on the body) involves proprioceptive input. When the infant's shoulders or hips are turned, this reflex causes the rest of the trunk, head, and limbs to follow in a coordinated, log-rolling motion to maintain overall body alignment."
+                },
+                {
+                    question: "When the infant is suspended in a horizontal prone position and suddenly thrust downward, the hands and fingers extend forward as if to protect against falling.",
+                    options: ["Labyrinth righting", "Body righting", "Otolith righting", "Landau", "Parachute"],
+                    correct: 4,
+                    rationale: "The parachute reflex is a protective extension response. It appears later in infancy (around 6-9 months) and is triggered by the sensation of falling. The infant's arms and hands extend forward to break a fall, demonstrating the development of protective reactions."
+                },
+                {
+                    question: "When the infant is suspended in a horizontal prone position, the head is raised and the legs and spine are extended.",
+                    options: ["Labyrinth righting", "Body righting", "Otolith righting", "Landau", "Parachute"],
+                    correct: 3,
+                    rationale: "The Landau reflex is a postural response. When an infant is held horizontally in the air in a prone position, it triggers extension of the neck and back, causing the head to lift and the legs and spine to straighten. This reflex helps develop voluntary muscle tone and coordinated movement."
+                }
+            ],
+            
+            'all': []
+        };
+
+        // Combine all questions for the 'all' section
+        sections['all'] = [
+            ...sections['multiple-choice'].map(q => ({...q, section: 'multiple-choice'})),
+            ...sections['multiple-response'].map(q => ({...q, section: 'multiple-response'})),
+            ...sections['matching'].map(q => ({...q, section: 'matching', isMatching: true}))
+        ];
+
+        let currentSection = 'multiple-choice';
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let selectedOptions = [];
+        let isSubmitted = false;
+        let answers = {
+            'multiple-choice': Array(sections['multiple-choice'].length).fill(null),
+            'multiple-response': Array(sections['multiple-response'].length).fill({selected: [], submitted: false}),
+            'matching': Array(sections['matching'].length).fill(null),
+            'all': Array(sections['all'].length).fill(null)
+        };
+
+        function setSection(section) {
+            currentSection = section;
+            currentQuestion = 0;
+            selectedOption = null;
+            selectedOptions = [];
+            isSubmitted = false;
+            
+            document.querySelectorAll('.section-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadQuestion();
+        }
+
+        function isMultipleResponseQuestion() {
+            if (currentSection === 'all') {
+                const questionData = getCurrentQuestionData();
+                return questionData?.section === 'multiple-response' || Array.isArray(questionData?.correct);
+            }
+            return currentSection === 'multiple-response';
+        }
+
+        function isMatchingSection() {
+            if (currentSection === 'all') {
+                const questionData = getCurrentQuestionData();
+                return questionData?.isMatching || questionData?.section === 'matching';
+            }
+            return currentSection === 'matching';
+        }
+
+        function getCurrentQuestionData() {
+            if (currentSection === 'all') {
+                return sections['all'][currentQuestion] || null;
+            } else {
+                return sections[currentSection][currentQuestion];
+            }
+        }
+
+        function loadQuestion() {
+            const questionData = getCurrentQuestionData();
+            
+            if (!questionData) return;
+            
+            const isMatching = isMatchingSection();
+            const isMultipleResponse = isMultipleResponseQuestion();
+            
+            // Update UI elements visibility
+            document.getElementById('matchingContainer').style.display = isMatching ? 'flex' : 'none';
+            document.getElementById('options').style.display = isMatching ? 'none' : 'flex';
+            document.getElementById('multipleSelectIndicator').style.display = isMultipleResponse ? 'block' : 'none';
+            document.getElementById('multipleSelectInstructions').style.display = isMultipleResponse ? 'block' : 'none';
+            document.getElementById('cancelBtn').classList.remove('show');
+            document.getElementById('submitBtn').style.display = isMultipleResponse ? 'flex' : 'none';
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            
+            let totalQuestions = getTotalQuestions();
+            
+            const progress = ((currentQuestion + 1) / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('counter').textContent = `${currentQuestion + 1}/${totalQuestions}`;
+            
+            if (isMatching) {
+                document.getElementById('matchingQuestion').textContent = questionData.question;
+                loadMatchingOptions(questionData);
+            } else {
+                document.getElementById('question').textContent = questionData.question;
+                loadOptions(questionData);
+            }
+            
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').classList.remove('show');
+            
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            const isLastQuestion = currentQuestion >= totalQuestions - 1;
+            document.getElementById('nextBtn').textContent = isLastQuestion ? 'Finish ➡️' : 'Next ➡️';
+            document.getElementById('nextBtn').disabled = true;
+            
+            // Load saved answer state
+            const storedAnswer = answers[currentSection][currentQuestion];
+            if (storedAnswer !== null && storedAnswer !== undefined) {
+                if (isMultipleResponse) {
+                    selectedOptions = storedAnswer.selected || [];
+                    isSubmitted = storedAnswer.submitted || false;
+                    
+                    if (isSubmitted) {
+                        showFeedbackForMultipleResponse(questionData);
+                        document.getElementById('nextBtn').disabled = false;
+                        document.getElementById('submitBtn').disabled = true;
+                    } else {
+                        highlightSelectedOptionsForMultipleResponse();
+                        document.getElementById('submitBtn').disabled = selectedOptions.length === 0;
+                        document.getElementById('nextBtn').disabled = false;
+                        if (selectedOptions.length > 0) {
+                            document.getElementById('cancelBtn').classList.add('show');
+                        }
+                    }
+                } else if (isMatching) {
+                    selectedOption = storedAnswer;
+                    highlightMatchingOption(storedAnswer, questionData);
+                    showFeedback(storedAnswer, questionData);
+                    document.getElementById('nextBtn').disabled = false;
+                    document.getElementById('cancelBtn').classList.add('show');
+                } else {
+                    selectedOption = storedAnswer;
+                    highlightSelectedOption(storedAnswer, questionData);
+                    showFeedback(storedAnswer, questionData);
+                    document.getElementById('nextBtn').disabled = false;
+                    document.getElementById('cancelBtn').classList.add('show');
+                }
+            } else {
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                if (isMultipleResponse) {
+                    document.getElementById('submitBtn').disabled = true;
+                }
+            }
+        }
+
+        function loadMatchingOptions(questionData) {
+            const matchingOptions = document.getElementById('matchingOptions');
+            matchingOptions.innerHTML = '';
+            
+            if (questionData.options) {
+                questionData.options.forEach((option, index) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'matching-option';
+                    optionDiv.textContent = `${String.fromCharCode(65 + index)}) ${option}`;
+                    optionDiv.onclick = () => selectMatchingOption(index, questionData);
+                    matchingOptions.appendChild(optionDiv);
+                });
+                
+                const storedAnswer = answers[currentSection][currentQuestion];
+                if (storedAnswer !== null && storedAnswer !== undefined) {
+                    highlightMatchingOption(storedAnswer, questionData);
+                }
+            }
+        }
+
+        function loadOptions(questionData) {
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            if (questionData.options && questionData.options.length > 0) {
+                questionData.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    optionElement.innerHTML = `
+                        <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                        <div class="option-text">${option}</div>
+                    `;
+                    optionElement.onclick = () => selectOption(index, questionData);
+                    optionsContainer.appendChild(optionElement);
+                });
+            } else {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-letter">A</div>
+                    <div class="option-text">No options available for this question</div>
+                `;
+                optionsContainer.appendChild(optionElement);
+            }
+        }
+
+        function selectOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            if (isMultipleResponseQuestion()) {
+                handleMultipleResponseSelect(index, questionData);
+            } else {
+                handleSingleSelect(index, questionData);
+            }
+        }
+
+        function handleSingleSelect(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            answers[currentSection][currentQuestion] = index;
+            selectedOption = index;
+            
+            highlightSelectedOption(index, questionData);
+            showFeedback(index, questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.add('show');
+        }
+
+        function handleMultipleResponseSelect(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            if (isSubmitted) return;
+            
+            const optionIndex = selectedOptions.indexOf(index);
+            if (optionIndex === -1) {
+                selectedOptions.push(index);
+            } else {
+                selectedOptions.splice(optionIndex, 1);
+            }
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (selectedOptions.includes(i)) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            if (!answers[currentSection][currentQuestion]) {
+                answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+            }
+            answers[currentSection][currentQuestion].selected = selectedOptions;
+            answers[currentSection][currentQuestion].submitted = false;
+            
+            document.getElementById('submitBtn').disabled = selectedOptions.length === 0;
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.toggle('show', selectedOptions.length > 0);
+        }
+
+        function selectMatchingOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            answers[currentSection][currentQuestion] = index;
+            selectedOption = index;
+            
+            document.querySelectorAll('.matching-option').forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            const selectedOptionElement = document.querySelectorAll('.matching-option')[index];
+            selectedOptionElement.classList.add('selected');
+            
+            if (index === questionData.correct) {
+                selectedOptionElement.classList.add('correct');
+            } else {
+                selectedOptionElement.classList.add('incorrect');
+                document.querySelectorAll('.matching-option')[questionData.correct].classList.add('correct');
+            }
+            
+            showFeedback(index, questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.add('show');
+        }
+
+        function highlightMatchingOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const options = document.querySelectorAll('.matching-option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (i === index) {
+                    option.classList.add('selected');
+                    if (i === questionData.correct) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                        options[questionData.correct].classList.add('correct');
+                    }
+                }
+            });
+        }
+
+        function highlightSelectedOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                
+                if (i === index) {
+                    if (i === questionData.correct) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                        if (questionData.correct !== undefined) {
+                            options[questionData.correct].classList.add('correct');
+                        }
+                    }
+                }
+            });
+        }
+
+        function highlightSelectedOptionsForMultipleResponse() {
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (selectedOptions.includes(i)) {
+                    option.classList.add('selected');
+                }
+            });
+        }
+
+        function submitAnswer() {
+            if (selectedOptions.length === 0) return;
+            
+            isSubmitted = true;
+            
+            if (!answers[currentSection][currentQuestion]) {
+                answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+            }
+            answers[currentSection][currentQuestion].submitted = true;
+            
+            const questionData = getCurrentQuestionData();
+            showFeedbackForMultipleResponse(questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('cancelBtn').classList.remove('show');
+        }
+
+        function showFeedback(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            if (index === questionData.correct) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! Well done.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                const correctLetter = String.fromCharCode(65 + questionData.correct);
+                feedbackText.textContent = `Incorrect. Correct: ${correctLetter}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = questionData.rationale;
+            rationale.classList.add('show');
+        }
+
+        function showFeedbackForMultipleResponse(questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            const allCorrectSelected = questionData.correct.every(c => selectedOptions.includes(c));
+            const noIncorrectSelected = selectedOptions.every(s => questionData.correct.includes(s));
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (questionData.correct.includes(i)) {
+                    option.classList.add('correct');
+                }
+                if (selectedOptions.includes(i) && !questionData.correct.includes(i)) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            if (allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Perfect! All correct selected.';
+            } else if (allCorrectSelected && !noIncorrectSelected) {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '⚠️';
+                feedbackText.textContent = 'Almost! All correct + some incorrect.';
+            } else if (!allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '⚠️';
+                feedbackText.textContent = 'Partially correct! Some correct, missed others.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                feedbackText.textContent = 'Incorrect. Missed correct & selected incorrect.';
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = questionData.rationale;
+            rationale.classList.add('show');
+        }
+
+        function cancelSelection() {
+            const questionData = getCurrentQuestionData();
+            
+            if (isMultipleResponseQuestion()) {
+                selectedOptions = [];
+                isSubmitted = false;
+                
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                if (answers[currentSection][currentQuestion]) {
+                    answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+                }
+                
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('submitBtn').disabled = true;
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('cancelBtn').classList.remove('show');
+            } else if (isMatchingSection()) {
+                answers[currentSection][currentQuestion] = null;
+                selectedOption = null;
+                
+                document.querySelectorAll('.matching-option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('cancelBtn').classList.remove('show');
+            } else {
+                answers[currentSection][currentQuestion] = null;
+                selectedOption = null;
+                
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('cancelBtn').classList.remove('show');
+            }
+        }
+
+        function nextCard() {
+            const totalQuestions = getTotalQuestions();
+            
+            if (currentQuestion < totalQuestions - 1) {
+                currentQuestion++;
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                loadQuestion();
+            } else {
+                let correctCount = 0;
+                let totalAnswered = 0;
+                
+                Object.keys(answers).forEach(section => {
+                    answers[section].forEach((answer, index) => {
+                        if (answer !== null && answer !== undefined) {
+                            totalAnswered++;
+                            const questionData = getQuestionData(section, index);
+                            
+                            if (Array.isArray(questionData?.correct)) {
+                                if (answer.submitted && Array.isArray(answer.selected)) {
+                                    const allCorrect = questionData.correct.every(c => answer.selected.includes(c));
+                                    const noIncorrect = answer.selected.every(s => questionData.correct.includes(s));
+                                    if (allCorrect && noIncorrect) correctCount++;
+                                }
+                            } else if (questionData?.isMatching || questionData?.section === 'matching') {
+                                if (answer === questionData.correct) correctCount++;
+                            } else {
+                                if (answer === questionData?.correct) correctCount++;
+                            }
+                        }
+                    });
+                });
+                
+                alert(`Quiz completed!\n\nAnswered: ${totalAnswered}\nCorrect: ${correctCount}\n\nClick OK to restart.`);
+                
+                currentSection = 'multiple-choice';
+                currentQuestion = 0;
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                answers = {
+                    'multiple-choice': Array(sections['multiple-choice'].length).fill(null),
+                    'multiple-response': Array(sections['multiple-response'].length).fill({selected: [], submitted: false}),
+                    'matching': Array(sections['matching'].length).fill(null),
+                    'all': Array(sections['all'].length).fill(null)
+                };
+                
+                setSection('multiple-choice');
+            }
+        }
+
+        function previousCard() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                const storedAnswer = answers[currentSection][currentQuestion];
+                
+                if (isMultipleResponseQuestion()) {
+                    selectedOptions = storedAnswer?.selected || [];
+                    isSubmitted = storedAnswer?.submitted || false;
+                } else {
+                    selectedOption = storedAnswer;
+                }
+                
+                loadQuestion();
+            }
+        }
+
+        function getTotalQuestions() {
+            if (currentSection === 'all') {
+                return sections['all'].length;
+            } else {
+                return sections[currentSection].length;
+            }
+        }
+
+        function getQuestionData(section, index) {
+            if (section === 'all') {
+                return sections['all'][index];
+            } else {
+                return sections[section][index];
+            }
+        }
+
+        // Initialize
+        setSection('multiple-choice');
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            if (event.key >= '1' && event.key <= '5') {
+                const index = parseInt(event.key) - 1;
+                const questionData = getCurrentQuestionData();
+                if (!isMatchingSection()) {
+                    selectOption(index, questionData);
+                }
+            } else if (event.key >= 'a' && event.key <= 'e') {
+                const index = event.key.charCodeAt(0) - 97;
+                const questionData = getCurrentQuestionData();
+                if (!isMatchingSection()) {
+                    selectOption(index, questionData);
+                }
+            } else if (event.key === 'Enter' && isMultipleResponseQuestion()) {
+                if (selectedOptions.length > 0 && !isSubmitted) {
+                    submitAnswer();
+                }
+            } else if (event.key === 'ArrowLeft') {
+                if (!document.getElementById('prevBtn').disabled) {
+                    previousCard();
+                }
+            } else if (event.key === 'ArrowRight') {
+                if (!document.getElementById('nextBtn').disabled) {
+                    nextCard();
+                }
+            } else if (event.key === ' ' || event.key === 'Spacebar') {
+                if (!document.getElementById('nextBtn').disabled && !isMultipleResponseQuestion()) {
+                    nextCard();
+                }
+            } else if (event.key === 'Escape') {
+                cancelSelection();
+            }
+        });
+    </script>
+</body>
+</html>
